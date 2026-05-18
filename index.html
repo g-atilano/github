@@ -31,7 +31,8 @@
             border-radius: 0.5rem;
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
             width: 100%;
-            max-width: 400px;
+            max-width: 600px;
+            margin: 2rem;
         }
 
         h2 {
@@ -40,8 +41,30 @@
             color: var(--primary-color);
         }
 
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
         .form-group {
             margin-bottom: 1rem;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        @media (max-width: 600px) {
+            .form-group.full-width {
+                grid-column: span 1;
+            }
         }
 
         label {
@@ -50,13 +73,19 @@
             font-weight: 600;
         }
 
-        input {
+        input, select {
             width: 100%;
             padding: 0.75rem;
             border: 1px solid var(--border-color);
             border-radius: 0.375rem;
             box-sizing: border-box;
             transition: border-color 0.2s;
+            font-family: inherit;
+        }
+
+        input[type="color"] {
+            height: 3rem;
+            padding: 0.2rem;
         }
 
         input:focus {
@@ -102,23 +131,62 @@
 <div class="container">
     <h2>Registro</h2>
     <form id="userForm">
-        <div class="form-group">
-            <label for="nombre">Nombre</label>
-            <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre">
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre">
+            </div>
+            <div class="form-group">
+                <label for="apellido">Apellido</label>
+                <input type="text" id="apellido" name="apellido" required placeholder="Tu apellido">
+            </div>
+            <div class="form-group">
+                <label for="correo">Correo Electrónico</label>
+                <input type="email" id="correo" name="correo" required placeholder="ejemplo@correo.com">
+            </div>
+            <div class="form-group">
+                <label for="telefono">Teléfono</label>
+                <input type="tel" id="telefono" name="telefono" required placeholder="Tu número de teléfono">
+            </div>
+            <div class="form-group">
+                <label for="fecha_nacimiento">Fecha de Nacimiento</label>
+                <input type="date" id="fecha_nacimiento" name="fecha_nacimiento" required>
+            </div>
+            <div class="form-group">
+                <label for="dia_favorito">Día Favorito de la Semana</label>
+                <select id="dia_favorito" name="dia_favorito" required>
+                    <option value="" disabled selected>Selecciona un día</option>
+                    <option value="lunes">Lunes</option>
+                    <option value="martes">Martes</option>
+                    <option value="miercoles">Miércoles</option>
+                    <option value="jueves">Jueves</option>
+                    <option value="viernes">Viernes</option>
+                    <option value="sabado">Sábado</option>
+                    <option value="domingo">Domingo</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="color">Color Favorito</label>
+                <input type="color" id="color" name="color" value="#4f46e5">
+            </div>
+            <div class="form-group">
+                <label for="mascotas">¿Tienes Mascotas?</label>
+                <select id="mascotas" name="mascotas" required>
+                    <option value="" disabled selected>Selecciona una opción</option>
+                    <option value="si">Sí</option>
+                    <option value="no">No</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="profesion">Profesión</label>
+                <input type="text" id="profesion" name="profesion" placeholder="Tu profesión">
+            </div>
+            <div class="form-group">
+                <label for="pais">País</label>
+                <input type="text" id="pais" name="pais" placeholder="Tu país">
+            </div>
         </div>
-        <div class="form-group">
-            <label for="apellido">Apellido</label>
-            <input type="text" id="apellido" name="apellido" required placeholder="Tu apellido">
-        </div>
-        <div class="form-group">
-            <label for="correo">Correo Electrónico</label>
-            <input type="email" id="correo" name="correo" required placeholder="ejemplo@correo.com">
-        </div>
-        <div class="form-group">
-            <label for="telefono">Teléfono</label>
-            <input type="tel" id="telefono" name="telefono" required placeholder="Tu número de teléfono">
-        </div>
-        <button type="submit">Enviar</button>
+        <button type="submit" style="margin-top: 1rem;">Enviar</button>
     </form>
     <div id="message">¡Formulario enviado con éxito! (No se guardaron datos)</div>
 </div>
